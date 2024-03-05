@@ -1,0 +1,19 @@
+package uis.iot.admin.dto.responses;
+
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import uis.iot.admin.models.User;
+
+@Data
+@NoArgsConstructor
+public class UserDetail {
+
+    private String userName;
+    private String userUniqueCode;
+    
+    public void setEntity(User user){
+        userName = user.getUserName();
+        userUniqueCode = user.getUserUniqueCode();
+    }
+    
+}
