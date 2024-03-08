@@ -1,10 +1,11 @@
 package uis.iot.admin.models;
 
 import java.util.Date;
-import java.util.Set;
+import java.util.List;
 
 import org.hibernate.annotations.CreationTimestamp;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -43,8 +44,11 @@ public class DeviceModel {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @OneToMany(mappedBy = "deviceModel")
-    private Set<ModelProperty> deviceModelProperties;
+    @OneToMany(mappedBy = "deviceModel", cascade = CascadeType.REMOVE)
+    private List<ModelProperty> deviceModelProperties;
+
+    @OneToMany(mappedBy = "deviceModel", cascade = CascadeType.REMOVE)
+    private List<Device> devices;
 
 }
 

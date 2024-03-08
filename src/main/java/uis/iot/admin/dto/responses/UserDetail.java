@@ -8,10 +8,12 @@ import uis.iot.admin.models.User;
 @NoArgsConstructor
 public class UserDetail {
 
+    private Long userId;
     private String userName;
     private String userUniqueCode;
     
     public void setEntity(User user){
+        userId = user.getId();
         userName = user.getUserName();
         userUniqueCode = user.getUserUniqueCode();
     }

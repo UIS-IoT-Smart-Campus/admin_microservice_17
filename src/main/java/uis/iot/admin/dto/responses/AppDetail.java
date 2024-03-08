@@ -21,13 +21,14 @@ public class AppDetail {
         this.appId = app.getAppId();
         this.appName = app.getAppName();
         this.creationDate = app.getCreationDate();
-        
+
         if(app.getAppDevices() != null){
             app.getAppDevices().forEach(device -> {
                 Device deviceDetail = new Device();
                 deviceDetail.setDeviceId(device.getDeviceId());
                 deviceDetail.setDeviceName(device.getDeviceName());
                 deviceDetail.setCreationDate(device.getCreationDate());
+                appDevices.add(deviceDetail);
             });
         }
     }

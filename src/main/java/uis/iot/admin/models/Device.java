@@ -1,10 +1,11 @@
 package uis.iot.admin.models;
 
 import java.util.Date;
-import java.util.Set;
+import java.util.List;
 
 import org.hibernate.annotations.CreationTimestamp;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -28,10 +29,11 @@ public class Device {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long deviceId;
 
-    @Column(length = 40, nullable = false,unique = true)
+    @Column(length = 40, nullable = false)
     private String deviceName;
 
     @ManyToOne
+    @JoinColumn(name = "model_id", nullable = false)
     private DeviceModel deviceModel;
 
     @CreationTimestamp
@@ -42,10 +44,10 @@ public class Device {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @OneToMany(mappedBy = "device")
-    private Set<DeviceProperty> deviceProperties;
+    @OneToMany(mappedBy = "device", cascade = CascadeType.ALL)
+    private List<DeviceProperty> deviceProperties;
 
     @ManyToMany(mappedBy = "appDevices")
-    private Set<App> apps;
+    private List<App> apps;
 
 }

@@ -34,7 +34,7 @@ public class AppServiceI implements AppService {
 
     @Override
     public AppDetail getAppDetail(Long appId) {
-        App app = appRepository.findById(appId).get();
+        App app = appRepository.findById(appId).orElse(null);
         if(app != null){
             AppDetail appDetail = new AppDetail();
             appDetail.setEntity(app);
@@ -54,9 +54,9 @@ public class AppServiceI implements AppService {
 
     @Override
     public AppDetail updateApp(Long appId,AppForm appForm) {
-        App app = appRepository.findById(appId).get();
+        App app = appRepository.findById(appId).orElse(null);
         if(app != null){
-            app.setAppName(appForm.getAppName());
+            appForm.setEntity(app);
             app = appRepository.save(app);
             AppDetail appDetail = new AppDetail();
             appDetail.setEntity(appRepository.save(app));

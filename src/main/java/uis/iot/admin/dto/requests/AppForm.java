@@ -24,12 +24,14 @@ public class AppForm {
     
     public void setEntity(App app){
         app.setAppName(appName);
-        assignUser(app);
+        if(userId != null){
+            assignUser(app);
+        }
     }
 
     private void assignUser(App app){
         User user = new User();
-        user.setUserId(userId);
+        user.setId(userId);
         app.setUser(user);
     }    
     

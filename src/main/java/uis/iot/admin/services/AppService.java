@@ -25,7 +25,7 @@ public interface AppService {
     /**
      * Permite crear una nueva aplicación
      * retornando la información de la misma
-     * @param appId
+     * @param appForm
      * @return {@link AppDetail}
      */
     AppDetail createApp(AppForm appForm);
