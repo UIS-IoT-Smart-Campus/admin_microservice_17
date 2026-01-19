@@ -10,11 +10,13 @@ public class UserDetail {
 
     private Long userId;
     private String userName;
+    private String email;
     private String userUniqueCode;
     
     public void setEntity(User user){
         userId = user.getId();
         userName = user.getUserName();
+        email = user.getEmail();
         userUniqueCode = user.getUserUniqueCode();
     }
     

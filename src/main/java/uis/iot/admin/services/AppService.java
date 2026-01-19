@@ -41,6 +41,16 @@ public interface AppService {
      * Permite borrar una aplicación
      * @param appId
      */
-    void deleteApp(Long appId);    
+    void deleteApp(Long appId); 
+    
+    /**
+     * Permite asociar un dispositivo a la aplicacion
+     */
+    AppDetail addDeviceApp(Long appId,Long deviceId);
+
+    /**
+     * Permite desasociar un dispositivo a la aplicacion
+     */
+    AppDetail removeDeviceApp(Long appId,Long deviceId);
     
 }

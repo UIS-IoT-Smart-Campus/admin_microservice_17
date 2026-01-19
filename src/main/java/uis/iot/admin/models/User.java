@@ -23,7 +23,10 @@ public class User {
     private String userName;
 
     @Column(nullable = false)
-    private int userPin;
+    private String password;
+
+    @Column
+    private String email;
 
     @Column(length = 36, nullable = false, unique = true)
     private String userUniqueCode;

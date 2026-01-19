@@ -9,13 +9,18 @@ import org.springframework.stereotype.Service;
 import uis.iot.admin.dto.requests.AppForm;
 import uis.iot.admin.dto.responses.AppDetail;
 import uis.iot.admin.models.App;
+import uis.iot.admin.models.Device;
 import uis.iot.admin.repositories.AppRepository;
+import uis.iot.admin.repositories.DeviceRepository;
 
 @Service
 public class AppServiceI implements AppService {
 
     @Autowired
     private AppRepository appRepository;
+
+    @Autowired
+    private DeviceRepository deviceRepository;
 
 
     @Override
@@ -68,6 +73,36 @@ public class AppServiceI implements AppService {
     @Override
     public void deleteApp(Long appId) {
         appRepository.deleteById(appId);
+    }
+    
+    @Override
+    public AppDetail addDeviceApp(Long appId,Long deviceId) {
+        App app = appRepository.findById(appId).orElse(null);
+        Device device = deviceRepository.findById(deviceId).orElse(null);
+        if(app != null && device != null){
+            if(!app.getAppDevices().contains(device)){
+                app.getAppDevices().add(device);
+                app = appRepository.save(app);
+                AppDetail appDetail = new AppDetail();
+                appDetail.setEntity(app);
+                return appDetail;
+            }            
+        }
+        return null;
+    }
+
+    @Override
+    public AppDetail removeDeviceApp(Long appId,Long deviceId) {
+        App app = appRepository.findById(appId).orElse(null);
+        Device device = deviceRepository.findById(deviceId).orElse(null);
+        if(app != null && device != null){
+            app.getAppDevices().remove(device);
+            app = appRepository.save(app);
+            AppDetail appDetail = new AppDetail();
+            appDetail.setEntity(app);
+            return appDetail;
+        }
+        return null;
     }
     
     

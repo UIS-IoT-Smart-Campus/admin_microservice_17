@@ -9,5 +9,7 @@ import uis.iot.admin.models.DeviceModel;
 public interface DeviceModelRepository extends JpaRepository<DeviceModel, Long> {
 
     List<DeviceModel> findByUserId(Long userId);
+
+    Long countByUserId(Long userId);
         
 }

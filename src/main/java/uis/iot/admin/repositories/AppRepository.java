@@ -9,4 +9,6 @@ import uis.iot.admin.models.App;
 public interface AppRepository extends JpaRepository<App,Long>{
 
     List<App> findByUserId(Long userId);
+
+    Long countByUserId(Long userId);
 }

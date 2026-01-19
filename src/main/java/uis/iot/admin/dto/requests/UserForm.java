@@ -14,16 +14,21 @@ public class UserForm {
     private String userName;
 
     @Nonnull
-    private int userPin;
+    private String password;
 
-    public void setEntity(User user){
-        user.setUserName(userName);
-        user.setUserPin(userPin);
-    }
+    private String email;
 
     public User getEntity(){
         User user = new User();
         setEntity(user);
         return user;
-    }    
+    } 
+
+    public void setEntity(User user){
+        user.setUserName(userName);
+        user.setPassword(password);
+        user.setEmail(email);
+    }
+
+       
 }

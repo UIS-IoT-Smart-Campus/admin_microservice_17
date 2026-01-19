@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import uis.iot.admin.dto.requests.AppForm;
+import uis.iot.admin.dto.requests.DeviceAppForm;
 import uis.iot.admin.dto.responses.AppDetail;
 import uis.iot.admin.services.AppService;
 
@@ -47,5 +48,17 @@ public class AppController {
     public void deleteApp(@PathVariable Long appId) {
         appService.deleteApp(appId);
     }
+
+    @PostMapping("/add/device/")
+    public AppDetail addDeviceApp(@RequestBody DeviceAppForm deviceAppForm) {
+        return appService.addDeviceApp(deviceAppForm.getAppId(), deviceAppForm.getDeviceId());
+    }
+
+    @DeleteMapping("/remove/device/")
+    public AppDetail removeDeviceApp(@RequestBody DeviceAppForm deviceAppForm) {
+        return appService.removeDeviceApp(deviceAppForm.getAppId(), deviceAppForm.getDeviceId());
+    }
+
+
     
 }

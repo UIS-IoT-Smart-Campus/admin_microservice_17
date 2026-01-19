@@ -1,12 +1,12 @@
 package uis.iot.admin.dto.responses;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import uis.iot.admin.models.App;
-import uis.iot.admin.models.Device;
 
 @Data
 @NoArgsConstructor
@@ -15,7 +15,7 @@ public class AppDetail {
     private Long appId;
     private String appName;
     private Date creationDate;
-    private List<Device> appDevices;
+    private List<DeviceDetail> appDevices = new ArrayList<>();
 
     public void setEntity(App app){
         this.appId = app.getAppId();
@@ -24,10 +24,8 @@ public class AppDetail {
 
         if(app.getAppDevices() != null){
             app.getAppDevices().forEach(device -> {
-                Device deviceDetail = new Device();
-                deviceDetail.setDeviceId(device.getDeviceId());
-                deviceDetail.setDeviceName(device.getDeviceName());
-                deviceDetail.setCreationDate(device.getCreationDate());
+                DeviceDetail deviceDetail = new DeviceDetail();
+                deviceDetail.setEntity(device);
                 appDevices.add(deviceDetail);
             });
         }

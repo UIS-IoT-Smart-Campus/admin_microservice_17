@@ -30,7 +30,7 @@ public class DeviceModel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long modelId;
 
-    @Column(length = 40, nullable = false,unique = true)
+    @Column(length = 40, nullable = false)
     private String modelName;
 
     @Enumerated(EnumType.STRING)

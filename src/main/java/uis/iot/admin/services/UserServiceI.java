@@ -19,13 +19,12 @@ public class UserServiceI  implements UserService{
 
     @Override
     public UserDetail validateUserData(UserForm userData) {
-        User user = userRepository.findByUserName(userData.getUserName());
-        if (user != null && user.getUserPin() == userData.getUserPin()){
-            UserDetail userDetail = new UserDetail();
-            userDetail.setEntity(user);
-            return userDetail;
+        User user = userRepository.findByUserName(userData.getUserName());        
+        UserDetail userDetail = new UserDetail();
+        if (user != null && user.getPassword().equals(userData.getPassword())){
+            userDetail.setEntity(user);            
         }
-        return null;
+        return userDetail;
     }
 
 

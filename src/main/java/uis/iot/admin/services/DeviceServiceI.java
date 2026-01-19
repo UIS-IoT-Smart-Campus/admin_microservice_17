@@ -71,9 +71,11 @@ public class DeviceServiceI implements DeviceService{
 
     @Override
     public DeviceDetail updateDevice(Long deviceId, DeviceForm deviceForm) {
-        Device device = deviceRepository.findById(deviceId).get();
-        if(device != null){
+        Device device = deviceRepository.findById(deviceId).orElse(null);
+        if(device != null && deviceForm.getModelId() != null){
+            DeviceModel deviceModel = modelRepository.findById(deviceForm.getModelId()).orElse(null);
             deviceForm.setEntity(device);
+            device.setDeviceModel(deviceModel);
             device = deviceRepository.save(device);
             DeviceDetail deviceDetail = new DeviceDetail();
             deviceDetail.setEntity(device);
@@ -89,12 +91,11 @@ public class DeviceServiceI implements DeviceService{
 
     @Override
     public DeviceDetail addDeviceProperty(Long deviceId, DevicePropertyForm propertyForm) {
-        Device device = deviceRepository.findById(deviceId).get();
+        Device device = deviceRepository.findById(deviceId).orElse(null);
         if(device != null){
             DeviceProperty deviceProperty = propertyForm.getEntity();
             deviceProperty.setDevice(device);
-            deviceProperty = devicePropertyRepository.save(deviceProperty);
-            device.getDeviceProperties().add(propertyForm.getEntity());           
+            deviceProperty = devicePropertyRepository.save(deviceProperty);      
             DeviceDetail deviceDetail = new DeviceDetail();
             deviceDetail.setEntity(device);
             return deviceDetail;

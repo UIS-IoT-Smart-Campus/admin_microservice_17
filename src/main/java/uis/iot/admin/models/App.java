@@ -1,7 +1,7 @@
 package uis.iot.admin.models;
 
 import java.util.Date;
-import java.util.Set;
+import java.util.List;
 
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -28,7 +28,7 @@ public class App {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long appId;
 
-    @Column(length = 40, nullable = false,unique = true)
+    @Column(length = 40, nullable = false)
     private String appName;
 
     @CreationTimestamp
@@ -45,6 +45,6 @@ public class App {
         joinColumns = @JoinColumn(name = "app_id"),
         inverseJoinColumns = @JoinColumn(name = "device_id")
     )
-    private Set<Device> appDevices;
+    private List<Device> appDevices;
     
 }
